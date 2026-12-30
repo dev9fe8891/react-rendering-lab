@@ -1,5 +1,4 @@
 import express from "express";
-import { createServer as createViteServer } from "vite";
 import { createElement } from "react";
 import { renderToString, renderToPipeableStream } from "react-dom/server";
 import { readFile } from "node:fs/promises";
@@ -19,11 +18,15 @@ let generatedAt = 0;
 const REVALIDATE_MS = 60_000;
 
 if (isDev) {
+  const { createServer: createViteServer } = await import("vite");
+
   viteServer = await createViteServer({
     server: { middlewareMode: true },
     appType: "custom",
   });
+
   app.use(viteServer.middlewares);
+
   const module = await viteServer.ssrLoadModule("/src/entry-server.jsx");
   App = module.App;
 } else {
