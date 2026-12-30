@@ -43,7 +43,6 @@ if (isDev) {
   stylesheetLinks = stylesheetHrefs
     .map((file) => `<link rel="stylesheet" href="/${file}">`)
     .join("");
-  app.use(express.static(path.join(__dirname, "dist/client")));
 }
 
 function documentFor(appHTML, strategy) {
@@ -183,6 +182,12 @@ window.__vite_plugin_react_preamble_installed__ = true;`,
 });
 
 app.get("/", (req, res) => res.redirect("/csr"));
+
+// Serve static assets and files
+if (!isDev) {
+  app.use(express.static(path.join(__dirname, "dist/client")));
+}
+
 app.get("*", (req, res) =>
   res
     .status(404)
